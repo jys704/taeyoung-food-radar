@@ -1,0 +1,28 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/taeyoung-food-radar/index.html"
+    },
+    {
+      "source": "/assets/:path*",
+      "destination": "/taeyoung-food-radar/assets/:path*"
+    },
+    {
+      "source": "/data/:path*",
+      "destination": "/taeyoung-food-radar/data/:path*"
+    },
+    {
+      "source": "/config/:path*",
+      "destination": "/taeyoung-food-radar/config/:path*"
+    },
+    {
+      "source": "/tools/:path*",
+      "destination": "/taeyoung-food-radar/tools/:path*"
+    },
+    {
+      "source": "/:path*",
+      "destination": "/taeyoung-food-radar/:path*"
+    }
+  ]
+}
