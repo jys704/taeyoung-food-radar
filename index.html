@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>태영식품 지원사업 알림센터</title>
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">TY</span>
+        <div>
+          <strong>(주)태영식품</strong>
+          <span>지원사업 알림센터</span>
+        </div>
+      </div>
+      <nav class="tabs" aria-label="화면 전환">
+        <button class="active" type="button" data-tab="home">홈</button>
+        <button type="button" data-tab="search">검색센터</button>
+        <button type="button" data-tab="programs">지원사업</button>
+        <button type="button" data-tab="certs">인증로드맵</button>
+        <button type="button" data-tab="alerts">알림</button>
+        <button type="button" data-tab="profile">회사정보</button>
+        <button type="button" data-tab="sources">출처</button>
+      </nav>
+      <div class="top-actions">
+        <button id="notifyButton" class="icon-button" type="button" title="브라우저 알림 켜기" aria-label="브라우저 알림 켜기">!</button>
+        <button id="exportButton" class="primary-button" type="button">감시목록 저장</button>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="hero-panel">
+        <div class="hero-image" role="img" aria-label="식품 제조 현장 이미지"></div>
+        <div class="hero-copy">
+          <div class="section-label">Damyang Food Grant Radar</div>
+          <h1>김치ㆍ소스 제조기업 지원사업을 빠르게 골라봅니다</h1>
+          <p id="companySummary"></p>
+          <div class="priority-strip" aria-label="우선순위">
+            <span><strong>1순위</strong> HACCPㆍ위생설비</span>
+            <span><strong>2순위</strong> 전남 식품기업 사업화</span>
+            <span><strong>3순위</strong> 6차산업ㆍ판로</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="control-panel" aria-label="검색 및 필터">
+        <label class="search-box">
+          <span>통합 검색</span>
+          <input id="searchInput" type="search" placeholder="HACCP, ISO, 김치, 담양, 전남테크노파크..." />
+        </label>
+        <div class="filter-group">
+          <span>분야</span>
+          <div id="categoryFilters" class="filter-row"></div>
+        </div>
+        <div class="filter-group">
+          <span>상태</span>
+          <div id="statusFilters" class="filter-row"></div>
+        </div>
+        <label class="sort-box">
+          <span>정렬</span>
+          <select id="sortSelect">
+            <option value="score">적합도 높은 순</option>
+            <option value="deadline">마감/감시 우선</option>
+            <option value="category">분야별</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="panel active" data-panel="home">
+        <div class="home-grid">
+          <article class="overview-card">
+            <div class="section-label">오늘의 판단</div>
+            <h2>먼저 확인할 후보 <span id="openCount">0</span>건</h2>
+            <div id="homeList" class="compact-list"></div>
+          </article>
+          <article class="overview-card">
+            <div class="section-label">인증 준비</div>
+            <h2>7월 김치 생산 전후 체크포인트</h2>
+            <div class="timeline">
+              <span><strong>즉시</strong> 식품제조 인허가, 품목제조보고, 위생기준 정리</span>
+              <span><strong>7월</strong> 포기김치ㆍ기타김치 생산라인 사진과 공정도 확보</span>
+              <span><strong>하반기</strong> HACCP, ISO 22000/9001, ESG 컨설팅 과제 연결</span>
+            </div>
+          </article>
+          <article class="overview-card">
+            <div class="section-label">사용자 공유</div>
+            <h2>다른 담당자도 바로 사용</h2>
+            <p>정적 웹앱이라 폴더를 서버에 올리거나 파일을 공유하면 됩니다. 회사정보, 관심사업, 체크리스트는 각 사용자의 브라우저에 따로 저장됩니다.</p>
+            <div class="quick-actions">
+              <button type="button" data-tab-shortcut="search">검색 실행</button>
+              <button type="button" data-tab-shortcut="profile">담당자 설정</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" data-panel="search">
+        <div class="search-workbench">
+          <section class="work-card">
+            <div class="panel-heading">
+              <div>
+                <div class="section-label">실시간 검색</div>
+                <h2>기관별 검색 링크 생성</h2>
+              </div>
+              <button id="openAllSearchButton" class="small-button" type="button">상위 5개 열기</button>
+            </div>
+            <label class="query-builder">
+              <span>추가 키워드</span>
+              <input id="quickQueryInput" type="text" placeholder="예: 김치 HACCP 시설개선 보조금" />
+            </label>
+            <div id="quickSearchList" class="source-grid"></div>
+          </section>
+          <aside class="work-card">
+            <div class="section-label">추천 검색식</div>
+            <h2>태영식품 기본 키워드</h2>
+            <div id="keywordChips" class="keyword-grid"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="panel" data-panel="programs">
+        <div class="program-layout">
+          <section class="program-column">
+            <div id="statsRow" class="stats-row"></div>
+            <div id="programList" class="program-list"></div>
+          </section>
+          <aside id="detailPanel" class="detail-panel" aria-live="polite"></aside>
+        </div>
+      </section>
+
+      <section class="panel" data-panel="certs">
+        <div class="roadmap" id="certRoadmap"></div>
+      </section>
+
+      <section class="panel" data-panel="alerts">
+        <section class="work-card">
+          <div class="panel-heading">
+            <div>
+              <div class="section-label">알림 큐</div>
+              <h2>이번 주 확인할 사업</h2>
+            </div>
+            <span id="todayLabel" class="date-pill"></span>
+          </div>
+          <div id="alertList" class="alert-list"></div>
+        </section>
+      </section>
+
+      <section class="panel" data-panel="profile">
+        <section class="work-card">
+          <div class="panel-heading">
+            <div>
+              <div class="section-label">회사정보</div>
+              <h2>검색ㆍ사업계획서 반영 정보</h2>
+            </div>
+            <div class="button-row">
+              <button id="saveProfileButton" class="small-button" type="button">저장</button>
+              <button id="resetProfileButton" class="small-button muted" type="button">초기화</button>
+            </div>
+          </div>
+          <form id="profileForm" class="profile-form">
+            <label><span>회사명</span><input name="name" /></label>
+            <label><span>소재지</span><input name="location" /></label>
+            <label><span>담당자/사용자</span><input name="manager" /></label>
+            <label><span>알림 이메일</span><input name="email" type="email" /></label>
+            <label><span>현재 생산품</span><textarea name="productsNow" rows="3"></textarea></label>
+            <label><span>7월 이후 생산 예정</span><textarea name="productsNext" rows="3"></textarea></label>
+            <label><span>인증 목표</span><textarea name="certGoals" rows="3"></textarea></label>
+            <label><span>올해 지원사업 목표</span><textarea name="businessGoals" rows="4"></textarea></label>
+          </form>
+        </section>
+      </section>
+
+      <section class="panel" data-panel="sources">
+        <section class="work-card">
+          <div class="panel-heading">
+            <div>
+              <div class="section-label">감시 출처</div>
+              <h2>매주 확인할 공식 사이트</h2>
+            </div>
+          </div>
+          <div id="sourceList" class="source-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <template id="programTemplate">
+      <article class="program-card">
+        <button class="card-main" type="button">
+          <div class="card-top">
+            <span class="status-pill"></span>
+            <span class="priority-pill"></span>
+          </div>
+          <h3></h3>
+          <p class="card-meta"></p>
+          <p class="card-fit"></p>
+          <div class="card-bottom">
+            <span class="score"></span>
+            <span class="deadline"></span>
+          </div>
+        </button>
+        <div class="card-actions">
+          <button class="watch-toggle" type="button"></button>
+          <a class="source-link" target="_blank" rel="noreferrer">원문</a>
+        </div>
+      </article>
+    </template>
+
+    <script src="data/programs.js"></script>
+    <script src="data/collected-notices.js"></script>
+    <script src="assets/evaluator.js"></script>
+    <script src="assets/app.js"></script>
+  </body>
+</html>
