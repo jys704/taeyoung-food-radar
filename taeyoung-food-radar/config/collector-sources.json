@@ -1,0 +1,94 @@
+{
+  "company": {
+    "name": "(주)태영식품",
+    "coreSignals": [
+      "전남",
+      "담양",
+      "식품",
+      "제조",
+      "김치",
+      "소스",
+      "HACCP",
+      "위생",
+      "인증",
+      "ISO",
+      "ESG",
+      "6차산업",
+      "농촌융복합",
+      "스마트공장",
+      "판로",
+      "마케팅",
+      "수출",
+      "시설",
+      "보조",
+      "지원금"
+    ],
+    "excludeSignals": ["예비창업", "청년창업", "폐업", "융자", "대출", "주택"]
+  },
+  "sources": [
+    {
+      "id": "bizinfo-home",
+      "name": "기업마당 공개 공고",
+      "type": "html",
+      "enabled": true,
+      "url": "https://www.bizinfo.go.kr/",
+      "baseUrl": "https://www.bizinfo.go.kr"
+    },
+    {
+      "id": "jntp",
+      "name": "전남테크노파크",
+      "type": "html",
+      "enabled": true,
+      "url": "https://www.jntp.or.kr",
+      "baseUrl": "https://www.jntp.or.kr"
+    },
+    {
+      "id": "jbf",
+      "name": "전남바이오진흥원",
+      "type": "html",
+      "enabled": true,
+      "url": "https://www.jbf.kr",
+      "baseUrl": "https://www.jbf.kr"
+    },
+    {
+      "id": "kosmes",
+      "name": "중소벤처기업진흥공단",
+      "type": "html",
+      "enabled": true,
+      "url": "https://www.kosmes.or.kr",
+      "baseUrl": "https://www.kosmes.or.kr"
+    },
+    {
+      "id": "mafra",
+      "name": "농림축산식품부",
+      "type": "html",
+      "enabled": true,
+      "url": "https://www.mafra.go.kr",
+      "baseUrl": "https://www.mafra.go.kr"
+    },
+    {
+      "id": "damyang",
+      "name": "담양군청",
+      "type": "html",
+      "enabled": true,
+      "url": "https://www.damyang.go.kr",
+      "baseUrl": "https://www.damyang.go.kr"
+    },
+    {
+      "id": "damyang-atc",
+      "name": "담양군 농업기술센터",
+      "type": "html",
+      "enabled": true,
+      "url": "https://www.damyang.go.kr/atc",
+      "baseUrl": "https://www.damyang.go.kr"
+    },
+    {
+      "id": "smart-factory",
+      "name": "스마트공장 사업관리시스템",
+      "type": "html",
+      "enabled": true,
+      "url": "https://www.smart-factory.kr",
+      "baseUrl": "https://www.smart-factory.kr"
+    }
+  ]
+}
